@@ -1,0 +1,30 @@
+portadax_store.admin:
+  title: 'portaDAX Tienda'
+  description: 'Mochilas, inventario, Kardex, pedidos y API n8n.'
+  route_name: portadax_store.admin_dashboard
+  parent: system.admin
+  weight: -10
+
+portadax_store.admin_productos:
+  title: 'Productos (Mochilas)'
+  route_name: portadax_store.admin_productos
+  parent: portadax_store.admin
+  weight: 1
+
+portadax_store.admin_inventario:
+  title: 'Inventario y Kardex'
+  route_name: portadax_store.admin_inventario
+  parent: portadax_store.admin
+  weight: 2
+
+portadax_store.admin_pedidos:
+  title: 'Pedidos'
+  route_name: portadax_store.admin_pedidos
+  parent: portadax_store.admin
+  weight: 3
+
+portadax_store.admin_integracion:
+  title: 'API n8n / Pagos'
+  route_name: portadax_store.admin_integracion
+  parent: portadax_store.admin
+  weight: 4

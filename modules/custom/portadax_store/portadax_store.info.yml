@@ -1,0 +1,5 @@
+name: 'portaDAX Tienda'
+type: module
+description: 'Tienda de mochilas: catálogo, inventario/Kardex, carrusel, carrito, checkout y API REST para n8n.'
+package: Custom
+core_version_requirement: ^10 || ^11 || ^12

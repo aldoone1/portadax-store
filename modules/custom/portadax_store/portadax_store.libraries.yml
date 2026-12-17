@@ -1,0 +1,9 @@
+admin:
+  css:
+    theme:
+      css/admin.css: {}
+
+live_status:
+  version: 1.0
+  js:
+    js/pdx_live_status.js: {}

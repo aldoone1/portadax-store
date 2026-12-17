@@ -1,0 +1,275 @@
+portadax_store.inicio:
+  path: '/inicio'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\TiendaController::inicio'
+    _title: 'DAX · Mochilas PORTA'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+
+portadax_store.contacto:
+  path: '/contacto'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\TiendaController::contacto'
+    _title: 'Contacto · DAX'
+  methods: [GET, POST]
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+
+portadax_store.tienda:
+  path: '/tienda'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\TiendaController::catalogo'
+    _title: 'portaDAX Mochilas'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+
+portadax_store.producto:
+  path: '/tienda/producto/{id}'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\TiendaController::producto'
+    _title: 'Detalle de mochila'
+  requirements:
+    _permission: 'access content'
+    id: '\d+'
+  options:
+    no_cache: TRUE
+
+portadax_store.carrito:
+  path: '/tienda/carrito'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\TiendaController::carrito'
+    _title: 'Tu carrito'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+
+portadax_store.checkout:
+  path: '/tienda/checkout'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\TiendaController::checkout'
+    _title: 'Finalizar compra'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+
+portadax_store.pedido:
+  path: '/tienda/pedido/{codigo}'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\TiendaController::pedido'
+    _title: 'Comprobante de pedido'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+
+portadax_store.carrito_api:
+  path: '/tienda/api/carrito'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\ApiController::carrito'
+  methods: [GET, POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+portadax_store.checkout_api:
+  path: '/tienda/api/checkout'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\ApiController::checkout'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+portadax_store.api_productos:
+  path: '/api/portadax/productos'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\ApiController::productos'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+portadax_store.api_producto:
+  path: '/api/portadax/producto/{id}'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\ApiController::producto'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    id: '\d+'
+  options:
+    no_cache: TRUE
+
+portadax_store.api_pedido:
+  path: '/api/portadax/pedido/{codigo}'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\ApiController::pedido'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+portadax_store.api_pedido_estado:
+  path: '/api/portadax/pedido/{codigo}/estado'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\ApiController::pedidoEstado'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_dashboard:
+  path: '/admin/portadax'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::dashboard'
+    _title: 'portaDAX · Panel de Tienda'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_productos:
+  path: '/admin/portadax/productos'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::productos'
+    _title: 'portaDAX · Mochilas'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_producto_nuevo:
+  path: '/admin/portadax/productos/nuevo'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::productoForm'
+    _title: 'portaDAX · Nueva mochila'
+    id: 0
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_producto_editar:
+  path: '/admin/portadax/productos/{id}/editar'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::productoForm'
+    _title: 'portaDAX · Editar mochila'
+  requirements:
+    _permission: 'administer site configuration'
+    id: '\d+'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_producto_guardar:
+  path: '/admin/portadax/productos/guardar'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::productoGuardar'
+  methods: [POST]
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_producto_eliminar:
+  path: '/admin/portadax/productos/{id}/eliminar'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::productoEliminar'
+  methods: [POST]
+  requirements:
+    _permission: 'administer site configuration'
+    id: '\d+'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_inventario:
+  path: '/admin/portadax/inventario'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::inventario'
+    _title: 'portaDAX · Inventario y Kardex'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_inventario_ajustar:
+  path: '/admin/portadax/inventario/ajustar'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::inventarioAjustar'
+  methods: [POST]
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_pedidos:
+  path: '/admin/portadax/pedidos'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::pedidos'
+    _title: 'portaDAX · Pedidos'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_pedido_detalle:
+  path: '/admin/portadax/pedidos/{codigo}'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::pedidoDetalle'
+    _title: 'portaDAX · Detalle de pedido'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_pedido_estado:
+  path: '/admin/portadax/pedidos/{codigo}/estado'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::pedidoEstado'
+  methods: [POST]
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_integracion:
+  path: '/admin/portadax/integracion'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\AdminController::integracion'
+    _title: 'portaDAX · API n8n y Pagos'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.admin_yape:
+  path: '/admin/portadax/yape'
+  defaults:
+    _form: '\Drupal\portadax_store\Form\YapeConfigForm'
+    _title: 'portaDAX · Configurar Yape y QR'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+
+portadax_store.pedido_estado_live:
+  path: '/tienda/pedido/{codigo}/estado'
+  defaults:
+    _controller: '\Drupal\portadax_store\Controller\TiendaController::estadoPedidoVivo'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
